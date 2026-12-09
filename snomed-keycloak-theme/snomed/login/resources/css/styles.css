@@ -330,3 +330,67 @@ input[type="submit"].btn.btn-primary {
 #kc-register-form .form-group > div:has(> label) > label {
   font-size: 15px;
 }
+
+/* Registration: "?" password requirements hint next to the Password label.
+   Shown on hover, and on focus (click/tap or keyboard) so it also works on
+   touch screens. The wrapper's font-size is 0 (asterisk hiding above), so
+   sizes are set explicitly here. */
+#kc-register-form .si-pw-help {
+  position: relative;
+  display: inline-block;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+#kc-register-form .si-pw-help-btn {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid var(--si-field-focus);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--si-text);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  cursor: help;
+}
+#kc-register-form .si-pw-help-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--si-focus-ring);
+}
+#kc-register-form .si-pw-hint {
+  display: none;
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 8px);
+  left: -12px;
+  width: 380px;
+  max-width: 80vw;
+  padding: 10px 14px;
+  background: #fff;
+  border: 1px solid var(--si-field-border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.18);
+  color: var(--si-text);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+#kc-register-form .si-pw-help:hover .si-pw-hint,
+#kc-register-form .si-pw-help:focus-within .si-pw-hint {
+  display: block;
+}
+#kc-register-form .si-pw-hint-title {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+#kc-register-form .si-pw-hint ul {
+  margin: 0;
+  padding-left: 18px;
+  list-style: disc;
+}
+#kc-register-form .si-pw-hint li {
+  margin: 2px 0;
+}

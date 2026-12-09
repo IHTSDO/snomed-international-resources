@@ -1,4 +1,5 @@
-<#-- Copy of the base register.ftl (Keycloak 26.5.3) with an intro line added under the title.
+<#-- Copy of the base register.ftl (Keycloak 26.5.3) with an intro line added under the title
+     and a "?" password requirements hint next to the Password label.
      Re-diff against the base theme when upgrading Keycloak. -->
 <#import "template.ftl" as layout>
 <#import "user-profile-commons.ftl" as userProfileCommons>
@@ -21,12 +22,26 @@
                         <div class="${properties.kcFormGroupClass!}">
                             <div class="${properties.kcLabelWrapperClass!}">
                                 <label for="password" class="${properties.kcLabelClass!}">${msg("password")}</label> *
+                                <div class="si-pw-help">
+                                    <button type="button" class="si-pw-help-btn" aria-label="${msg("passwordHintButton")}"
+                                            aria-describedby="si-pw-hint">?</button>
+                                    <div id="si-pw-hint" class="si-pw-hint" role="tooltip">
+                                        <span class="si-pw-hint-title">${msg("passwordHintTitle")}</span>
+                                        <ul>
+                                            <li>${msg("passwordHintLength")}</li>
+                                            <li>${msg("passwordHintCase")}</li>
+                                            <li>${msg("passwordHintNumber")}</li>
+                                            <li>${msg("passwordHintSpecial")}</li>
+                                        </ul>
+                                    </div>
+                                </div>
                             </div>
                             <div class="${properties.kcInputWrapperClass!}">
                                 <div class="${properties.kcInputGroup!}" dir="ltr">
                                     <input type="password" id="password" class="${properties.kcInputClass!}" name="password"
                                            autocomplete="new-password"
                                            aria-invalid="<#if messagesPerField.existsError('password','password-confirm')>true</#if>"
+                                           aria-describedby="si-pw-hint"
                                     />
                                     <button class="${properties.kcFormPasswordVisibilityButtonClass!}" type="button" aria-label="${msg('showPassword')}"
                                             aria-controls="password"  data-password-toggle
