@@ -335,11 +335,17 @@ input[type="submit"].btn.btn-primary {
    Shown on hover, and on focus (click/tap or keyboard) so it also works on
    touch screens. The wrapper's font-size is 0 (asterisk hiding above), so
    sizes are set explicitly here. */
+/* The label wrapper has font-size 0, so inline vertical-align puts the
+   button on a zero-height line, below the label text. Lay the label and
+   button out with flex and line their text baselines up instead. */
+#kc-register-form .form-group > div:has(> .si-pw-help) {
+  display: flex;
+  align-items: baseline;
+}
 #kc-register-form .si-pw-help {
   position: relative;
   display: inline-block;
   margin-left: 6px;
-  vertical-align: middle;
 }
 #kc-register-form .si-pw-help-btn {
   width: 18px;
