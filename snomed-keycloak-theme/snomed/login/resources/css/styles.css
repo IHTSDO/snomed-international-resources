@@ -400,3 +400,11 @@ input[type="submit"].btn.btn-primary {
 #kc-register-form .si-pw-hint li {
   margin: 2px 0;
 }
+
+/* Registration: radio buttons (email updates consent) sat ~3px low because
+   the base theme's PatternFly 3 rule gives radio inputs a 4px top margin.
+   2px centres the 16px control on the label's first line (20.8px), and
+   keeps it beside the first line if a label wraps on narrow screens. */
+#kc-register-form .pf-c-radio__input {
+  margin: 2px 0 0 1px;
+}
