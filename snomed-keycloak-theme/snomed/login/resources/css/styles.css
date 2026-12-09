@@ -252,3 +252,81 @@ input[type="submit"].btn.btn-primary {
 #kc-register-form .form-group:has(> div > label[for="username"]) {
   display: none;
 }
+
+/* ===== Registration: compact layout =====
+   - Hide the "* Required fields" line above the title.
+   - First name / Last name side by side.
+   - reCAPTCHA ("I am a robot") sits beside the Back to Login / Register
+     block instead of on its own row.
+   Rows are built with flex-wrap on the form; every .form-group is full
+   width unless overridden below. Falls back to the stacked layout on
+   narrow screens. */
+.card-pf:has(#kc-register-form) .login-pf-header .subtitle {
+  display: none;
+}
+
+#kc-register-form {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  align-items: flex-start;
+}
+
+#kc-register-form > .form-group {
+  flex: 0 0 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+@media (min-width: 600px) {
+  #kc-register-form > .form-group:has(label[for="password"]),
+  #kc-register-form > .form-group:has(label[for="password-confirm"]),
+  #kc-register-form > .form-group:has(label[for="firstName"]),
+  #kc-register-form > .form-group:has(label[for="lastName"]) {
+    flex: 0 0 calc(50% - 8px);
+  }
+
+  /* reCAPTCHA beside the buttons block (the last .form-group).
+     The widget keeps its natural width; the buttons block takes the rest. */
+  #kc-register-form > .form-group:has(div.g-recaptcha) {
+    flex: 0 0 auto;
+  }
+  #kc-register-form:has(div.g-recaptcha) > .form-group:has(#kc-form-buttons) {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+/* Registration: wider card and centred title */
+@media (min-width: 768px) {
+  .login-pf-page .card-pf:has(#kc-register-form) {
+    max-width: 760px;
+    width: 100%;
+  }
+}
+.card-pf:has(#kc-register-form) .login-pf-header .col-md-10 {
+  width: 100%;
+  float: none;
+  text-align: center;
+}
+
+/* Registration intro line under the title */
+.si-register-intro {
+  text-align: center;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--si-text) !important;
+}
+
+/* Registration: all fields are mandatory, so hide the "*" markers.
+   The asterisk is a bare text node beside each label (no element to
+   target), so zero the font size of the label's wrapper and restore it
+   on the label itself. Server-side required validation is unchanged. */
+#kc-register-form .form-group > div:has(> label) {
+  font-size: 0;
+}
+#kc-register-form .form-group > div:has(> label) > label {
+  font-size: 15px;
+}
