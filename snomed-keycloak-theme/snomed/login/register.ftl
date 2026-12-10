@@ -1,5 +1,6 @@
 <#-- Copy of the base register.ftl (Keycloak 26.5.3) with an intro line added under the title
-     and a "?" password requirements hint next to the Password label.
+     a "?" password requirements hint next to the Password label, and terms and conditions
+     shown in a pop-up instead of inline.
      Re-diff against the base theme when upgrading Keycloak. -->
 <#import "template.ftl" as layout>
 <#import "user-profile-commons.ftl" as userProfileCommons>
@@ -89,7 +90,56 @@
                 </#if>
             </@userProfileCommons.userProfileFormFields>
 
-            <@registerCommons.termsAcceptance/>
+            <#-- Terms and conditions: replaces <@registerCommons.termsAcceptance/>, which prints the
+                 full termsText inline. Here the checkbox label links to a pop-up (<dialog>) holding
+                 the same termsText. Shown only when the "Terms and conditions" step
+                 (registration-terms-and-conditions) is in the registration flow; that step rejects
+                 the submission unless termsAccepted is ticked, so the account is not created. -->
+            <#if termsAcceptanceRequired??>
+                <div class="${properties.kcFormGroupClass!} si-terms">
+                    <div class="${properties.kcLabelWrapperClass!} si-terms-row">
+                        <input type="checkbox" id="termsAccepted" name="termsAccepted" class="${properties.kcCheckboxInputClass!}"
+                               aria-invalid="<#if messagesPerField.existsError('termsAccepted')>true</#if>"
+                        />
+                        <label for="termsAccepted" class="${properties.kcLabelClass!}">${msg("siTermsAgree")}</label>
+                        <button type="button" class="si-terms-link" aria-haspopup="dialog" aria-controls="si-terms-dialog">${msg("termsTitle")}</button>
+                    </div>
+                    <#if messagesPerField.existsError('termsAccepted')>
+                        <div class="${properties.kcLabelWrapperClass!}">
+                            <span id="input-error-terms-accepted" class="${properties.kcInputErrorMessageClass!}" aria-live="polite">
+                                ${kcSanitize(messagesPerField.get('termsAccepted'))?no_esc}
+                            </span>
+                        </div>
+                    </#if>
+                    <dialog id="si-terms-dialog" class="si-terms-dialog" aria-labelledby="si-terms-dialog-title">
+                        <h2 id="si-terms-dialog-title" class="si-terms-dialog-title">${msg("termsTitle")}</h2>
+                        <div class="si-terms-dialog-body">
+                            ${kcSanitize(msg("termsText"))?no_esc}
+                        </div>
+                        <div class="si-terms-dialog-actions">
+                            <button type="button" class="${properties.kcButtonClass!} ${properties.kcButtonPrimaryClass!}" data-si-terms-accept>${msg("doAccept")}</button>
+                            <button type="button" class="${properties.kcButtonClass!} ${properties.kcButtonDefaultClass!} si-terms-close" data-si-terms-close>${msg("siTermsClose")}</button>
+                        </div>
+                    </dialog>
+                </div>
+                <script>
+                    (function () {
+                        var dialog = document.getElementById("si-terms-dialog");
+                        var opener = document.querySelector(".si-terms-link");
+                        var box = document.getElementById("termsAccepted");
+                        if (!dialog || !opener || typeof dialog.showModal !== "function") { return; }
+                        opener.addEventListener("click", function () { dialog.showModal(); });
+                        dialog.querySelector("[data-si-terms-close]").addEventListener("click", function () { dialog.close(); });
+                        dialog.querySelector("[data-si-terms-accept]").addEventListener("click", function () {
+                            box.checked = true;
+                            dialog.close();
+                        });
+                        // Click on the dimmed backdrop closes the pop-up (Esc also closes it natively).
+                        dialog.addEventListener("click", function (e) { if (e.target === dialog) { dialog.close(); } });
+                        dialog.addEventListener("close", function () { opener.focus(); });
+                    })();
+                </script>
+            </#if>
 
             <#if recaptchaRequired?? && (recaptchaVisible!false)>
                 <div class="form-group">
